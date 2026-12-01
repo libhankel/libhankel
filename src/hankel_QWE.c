@@ -81,7 +81,7 @@ int hankel_transform_QWE_Chave(int nu, form_factor_f f, const double x, void *f_
         return status;
     }
 
-    status = (int)qwe_Chave(nu, f, x, f_ctx, output, max_iters, eps_rel * 10, DBL_MIN);
+    status = (int)qwe_Chave(nu, f, x, f_ctx, output, max_iters, eps_rel, DBL_MIN);
 
     return status;
 }
