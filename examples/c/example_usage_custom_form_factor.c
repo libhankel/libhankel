@@ -7,8 +7,6 @@
 
 #define ARRAY_LEN 19
 
-#include "../../src/utils/pow_functions.h"
-#include "../../src/utils/sf_functions.h"
 
 /**
  * Computes the g_dab form factor.
@@ -34,11 +32,11 @@ double g_dab(double q, void *f_ctx) {
     double ETA = params[2];
     double numer, denom;
 
-    double factor1 = pow3(2 * XI);
-    double factor2 = sf_poch(H, 1.5);
+    double factor1 = (2 * XI) * (2 * XI) * (2 * XI);
+    double factor2 = tgamma(H + 1.5) / tgamma(H);
 
-    numer = pow2(factor1 * factor2 * ETA) * pow3(M_PI);
-    denom = pow(1 + pow2(q * XI), 1.5 + H);
+    numer = (factor1 * factor2 * ETA) * (factor1 * factor2 * ETA) * (M_PI * M_PI * M_PI);
+    denom = pow(1 + (q * XI) * (q * XI), 1.5 + H);
     return numer / denom;
 }
 

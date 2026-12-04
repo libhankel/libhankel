@@ -85,8 +85,9 @@ typedef enum {
  * @typedef tabulated_ff_t
  * @brief Opaque handle to a form factor defined by a table of points.
  *
- * A PCHIP spline through the data plus the tail rules that make it defined for
- * every @f$ q > 0 @f$. Hidden so the tail bookkeeping cannot be tampered with.
+ * Wraps the chosen interpolator (see @ref tabulated_interp_type_t) plus the
+ * tail rules that make it defined for every @f$ q > 0 @f$. Hidden so the
+ * internals cannot be tampered with.
  */
 typedef struct tabulated_ff tabulated_ff_t;
 
