@@ -23,7 +23,7 @@ corresponding to:
 
 /** Length of the node/weight table handed to the Ooura integrators.
  *  Ooura requires lenaw > 1000; 8000 is his suggested value for IEEE double. */
-#define DE_WORKSPACE_LEN 4000
+#define DE_WORKSPACE_LEN 8000
 
 /**
  * @brief Everything the integrand needs, threaded through the Ooura
