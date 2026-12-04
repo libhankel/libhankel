@@ -114,9 +114,42 @@ void test_analytical_gdab(void) {
     }
 }
 
+void test_gdab_rejects_non_positive_A(void) {
+    double params[50] = {0};
+    params[0] = -1.0;
+    params[1] = 0.5;
+    params[2] = 1e-4;
+    double z[1] = {1.0};
+    double out[1];
+    TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_gdab(&params, z, out, 1));
+}
+
+void test_gdab_rejects_H_below_minus_half(void) {
+    double params[50] = {0};
+    params[0] = 10.0;
+    params[1] = -0.6;
+    params[2] = 1e-4;
+    double z[1] = {1.0};
+    double out[1];
+    TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_gdab(&params, z, out, 1));
+}
+
+void test_gdab_rejects_negative_z(void) {
+    double params[50] = {0};
+    params[0] = 10.0;
+    params[1] = 0.5;
+    params[2] = 1e-4;
+    double z[1] = {-1.0};
+    double out[1];
+    TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_gdab(&params, z, out, 1));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_analytical_spheres);
     RUN_TEST(test_analytical_gdab);
+    RUN_TEST(test_gdab_rejects_non_positive_A);
+    RUN_TEST(test_gdab_rejects_H_below_minus_half);
+    RUN_TEST(test_gdab_rejects_negative_z);
     return UNITY_END();
 }
