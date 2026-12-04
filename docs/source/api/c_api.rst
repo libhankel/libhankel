@@ -43,6 +43,7 @@ For form factors
 .. doxygenfunction:: form_factor_g_dab
 .. doxygenfunction:: form_factor_sphere
 .. doxygenfunction:: form_factor_broad_peak
+.. doxygenfunction:: get_form_factor_by_name
 
 
 .. _interpolation_c_api:
@@ -115,7 +116,7 @@ and a handle is its own context, so it is passed straight through as the
 .. code-block:: c
 
     tabulated_ff_t *ff = NULL;
-    int status = tabulated_ff_create(q, f, n, TABULATED_TAIL_POWER_LAW, 0.0, &ff);
+    int status = tabulated_ff_create(q, f, n, TABULATED_INTERP_CUBIC, TABULATED_TAIL_POWER_LAW, 0.0, &ff);
     if (status != 0) { /* see the status codes page */ }
 
     strategy_params params = {.max_iters = 250, .eps_rel = 1e-9};
@@ -124,9 +125,10 @@ and a handle is its own context, so it is passed straight through as the
     tabulated_ff_destroy(ff);
 
 Passing ``0.0`` as the exponent fits it from the table. See
-:ref:`tabulated-form-factors` for how to choose the tail, and
+:ref:`tabulated-form-factors` for how to choose the interpolator and tail, and
 :ref:`c-examples-tabulated-f` for a complete program.
 
+.. doxygenenum:: tabulated_interp_type_t
 .. doxygenenum:: tabulated_tail_t
 .. doxygentypedef:: tabulated_ff_t
 .. doxygenfunction:: tabulated_ff_create
