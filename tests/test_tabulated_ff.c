@@ -155,6 +155,31 @@ void test_create_rejects_non_finite_f(void) {
     TEST_ASSERT_EQUAL_INT_MESSAGE(-13, try_create(q, f_inf), "infinite f rejected");
 }
 
+void test_create_rejects_loglinear_with_non_positive_f(void) {
+    /* LOGLINEAR interpolation requires all f strictly positive; zero must
+     * return -14 because log(0) = -inf would corrupt every eval. */
+    double f_with_zero[N_PTS];
+    for (int i = 0; i < N_PTS; i++)
+        f_with_zero[i] = f_data[i];
+    f_with_zero[2] = 0.0;
+
+    tabulated_ff_t *t = NULL;
+    TEST_ASSERT_EQUAL_INT(
+        -14, tabulated_ff_create(q_data, f_with_zero, N_PTS,
+                                 TABULATED_INTERP_LOGLINEAR, TABULATED_TAIL_ZERO, 0.0, &t));
+}
+
+void test_create_rejects_unknown_interp_type(void) {
+    /* Passes an out-of-range interp_type value (99); must return -13.
+     * The enum arrives as an integer from the Python binding, so an
+     * out-of-range value is reachable. */
+    tabulated_ff_t *t = NULL;
+
+    TEST_ASSERT_EQUAL_INT(
+        -13, tabulated_ff_create(q_data, f_data, N_PTS, (tabulated_interp_type_t)99,
+                                 TABULATED_TAIL_ZERO, 0.0, &t));
+}
+
 void test_create_rejects_unknown_tail(void) {
     /* Passes an out-of-range tail value (99); must return -13.
      * The enum arrives as an integer from the Python binding, so an
@@ -367,6 +392,8 @@ int main(void) {
     RUN_TEST(test_create_rejects_nan_in_q);
     RUN_TEST(test_create_rejects_infinite_q);
     RUN_TEST(test_create_rejects_non_finite_f);
+    RUN_TEST(test_create_rejects_loglinear_with_non_positive_f);
+    RUN_TEST(test_create_rejects_unknown_interp_type);
     RUN_TEST(test_create_rejects_unknown_tail);
 
     RUN_TEST(test_exponent_at_convergence_threshold_is_rejected);
