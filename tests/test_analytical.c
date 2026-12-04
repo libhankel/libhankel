@@ -49,8 +49,8 @@ TestContext ctx = {
             -1158.12232352,  -3754.35536762,  -7278.68031278,  -11446.00159032, -16047.00169414,
             -20912.46427702, -25898.78333464, -30880.87406771, -35748.39943111, -40403.73628576,
             -44760.97696919, -48745.62840863, -52294.85243412, -55358.20187052, -57898.90076092,
-            -59895.83672482, -61346.65187992, -62272.8430536,  -62729.46895957, -62729.46895957,
-            -62729.46895957, -62729.46895957, -62729.46895957, -62729.46895957, -62729.46895957,
+            -59895.83672482, -61346.65187992, -62272.8430536,  -62729.46895957, -62831.85307180,
+            -62831.85307180, -62831.85307180, -62831.85307180, -62831.85307180, -62831.85307180,
         },
     .expected_gdab =
         {
@@ -144,6 +144,15 @@ void test_gdab_rejects_negative_z(void) {
     TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_gdab(&params, z, out, 1));
 }
 
+void test_spheres_rejects_negative_z(void) {
+    double params[50] = {0};
+    params[0] = 10.0;
+    params[1] = 1.0;
+    double z[1] = {-1.0};
+    double out[1];
+    TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_spheres(&params, z, out, 1));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_analytical_spheres);
@@ -151,5 +160,6 @@ int main(void) {
     RUN_TEST(test_gdab_rejects_non_positive_A);
     RUN_TEST(test_gdab_rejects_H_below_minus_half);
     RUN_TEST(test_gdab_rejects_negative_z);
+    RUN_TEST(test_spheres_rejects_negative_z);
     return UNITY_END();
 }
