@@ -6,7 +6,7 @@ install_headers(
     'form_factors.h',
     'interp_cubic.h',
     'interp_linear.h',
+    'interp_loglinear.h',
     'tabulated_ff.h',
   ]),
-  # subdir: 'yourlib'
 )
