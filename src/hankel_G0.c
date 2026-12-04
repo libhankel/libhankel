@@ -15,6 +15,12 @@ static double q_times_f(double q, hankel_inputs *inputs) {
  * @param f_ctx   Context pointer passed to @p f on every evaluation.
  * @param epsrel  Relative error tolerance (e.g. 1e-6).
  *
+ * @note The integrator runs at most 7 refinement levels regardless of
+ *       @p epsrel.  For smooth, rapidly decaying form factors this is never
+ *       a binding constraint.  For slowly converging integrands and very
+ *       tight tolerances (below ~1e-13), the achieved tolerance is capped
+ *       at what 7 levels can deliver.
+ *
  * @return The value of G(0).
  */
 double hankel_G0(form_factor_f f, void *f_ctx, double epsrel) {

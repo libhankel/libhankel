@@ -36,6 +36,12 @@ With Extrapolation. Specifically:
  *                   when sizing r_min, so the factors cancel to give
  *                   r_min = r_max * eps_rel.
  *
+ * @note Each sub-interval is integrated with tanh-sinh quadrature capped at
+ *       7 refinement levels.  For smooth form factors this is never a binding
+ *       constraint.  For slowly converging integrands and very tight tolerances
+ *       (below ~1e-13), the achieved tolerance per sub-interval is capped at
+ *       what 7 levels can deliver.
+ *
  * @return 0 on success, or a negative status code (see the
  *         <a href="../usage/status_codes.html">Status Codes</a> page). @p x
  *         must be finite and greater than zero.
@@ -67,6 +73,12 @@ int hankel_transform_QWE_Key(int nu, form_factor_f f, const double x, void *f_ct
  * @param output     pointer to var containing output from transform
  * @param max_iters  maximum number of QWE iterations before the extrapolation loop stops
  * @param eps_rel    relative error allowed e.g. 1e-9 (``eps_nriq`` in SASfit)
+ *
+ * @note Each sub-interval is integrated with tanh-sinh quadrature capped at
+ *       7 refinement levels.  For smooth form factors this is never a binding
+ *       constraint.  For slowly converging integrands and very tight tolerances
+ *       (below ~1e-13), the achieved tolerance per sub-interval is capped at
+ *       what 7 levels can deliver.
  *
  * @return 0 on success, or a negative status code (see the
  *         <a href="../usage/status_codes.html">Status Codes</a> page). @p x
