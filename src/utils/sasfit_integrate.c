@@ -31,6 +31,10 @@ double sasfit_integrate_ctm(double int_start, double int_end, sasfit_func_one_t 
         return 0.0;
     }
 
+    /* Level 7 is the maximum allowed by TanhSinhQuad (the author recommends 6).
+     * The loop exits early once epsrel is achieved, so the cap is only reached
+     * for integrands that converge slowly.  For epsrel tighter than ~1e-13 on
+     * a rough integrand the requested tolerance may silently not be met. */
     return TanhSinhQuad(&Kernel_1D, &cubstruct, int_start, int_end, 7, epsrel, &ferr);
 }
 
