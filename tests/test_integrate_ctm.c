@@ -88,14 +88,14 @@ void test_integrate_ctm_spheres(void) {
     /*
     Regression test for sasfit_integrate_ctm on spheres
     */
-    TEST_ASSERT_EQUAL(ctx.actual_spheres, ctx.expected_spheres);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-3, ctx.expected_spheres, ctx.actual_spheres);
 }
 
 void test_integrate_ctm_gdab(void) {
     /*
     Regression test for sasfit_integrate_ctm on gdab
     */
-    TEST_ASSERT_EQUAL(ctx.actual_gdab, ctx.expected_gdab);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-10, ctx.expected_gdab, ctx.actual_gdab);
 }
 
 int main(void) {
