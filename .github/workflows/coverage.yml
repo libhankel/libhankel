@@ -20,12 +20,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.12'
+          cache: 'pip'
 
       - name: Install system dependencies
         run: |
@@ -35,7 +35,7 @@ jobs:
       - name: Install build tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install meson pytest
+          python -m pip install meson pytest ninja
 
       - name: Configure (coverage-instrumented build)
         run: meson setup "$BUILD_DIR" --backend ninja -Dtests=true -Db_coverage=true
@@ -50,7 +50,7 @@ jobs:
         run: CFLAGS="--coverage" CXXFLAGS="--coverage" python -m pip install -e .
 
       - name: Run Python tests
-        run: pytest -v
+        run: pytest -v tests/python_api_tests/
 
       - name: Generate coverage report
         run: |

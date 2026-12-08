@@ -40,16 +40,7 @@
  * @param G       receives @f$ \eta^2 [G(z) - G(0)] @f$, at least @p n elements
  * @param n       number of points
  *
- * @return 1 if at least one input fell inside @f$ 0 \le z < 2R @f$, 0
- *         otherwise, in which case every element of @p G is left at zero.
- *
- * @note Points at @f$ z \ge 2R @f$ are filled with the last value computed
- *       inside the domain rather than with the exact plateau
- *       @f$ -2\pi \eta^2 R^4 @f$, so their accuracy depends on how finely
- *       @p arr_z samples the approach to @f$ 2R @f$: a grid whose last
- *       in-domain point is @f$ z = 19 @f$ with @f$ R = 10 @f$ puts the plateau
- *       0.16% low. Assigning @f$ -2\pi \eta^2 R^4 @f$ directly would remove
- *       the grid dependence.
+ * @return 1 on success, -1 if any element of @p arr_z is negative.
  */
 double compute_analytical_spheres(double (*params)[50], const double *arr_z, double *G, size_t n) {
 
@@ -58,56 +49,40 @@ double compute_analytical_spheres(double (*params)[50], const double *arr_z, dou
 
     const double eps = 1e-15;
     const double pref = ETA * ETA * M_PI * pow(R, 4.0);
-
-    double last_G_val = 0.0;
-    int have_last = 0;
+    const double plateau = pref * (-2.0);
 
     for (size_t i = 0; i < n; i++) {
         double z = arr_z[i];
+
+        if (z < 0.0) {
+            fprintf(stderr, "Error: negative value z(%f) found in z_arr\n", z);
+            return -1;
+        }
+
         double xi = z / (2.0 * R);
 
-        // Default
-        G[i] = 0.0;
-
-        // Valid domain: 0 <= xi < 1
-        if (xi >= 0.0 && xi < 1.0) {
-            // printf("Entered block A\n");
-
-            double xi2 = xi * xi;
-            double sqrt_term = sqrt(1.0 - xi2);
-
-            // First term: sqrt(1 - xi^2) * (2 + xi^2)
-            double term1 = sqrt_term * (2.0 + xi2);
-
-            // Log term
-            double log_arg = xi / (1.0 + sqrt_term);
-            if (log_arg < eps) {
-                log_arg = eps;
-            }
-
-            double term_log = log(log_arg);
-            double term2 = xi2 * (4.0 - xi2) * term_log;
-
-            double G_val = pref * (term1 + term2 - 2.0);
-
-            G[i] = G_val;
-            last_G_val = G_val;
-            have_last = 1;
+        if (xi >= 1.0) {
+            G[i] = plateau;
+            continue;
         }
+
+        double xi2 = xi * xi;
+        double sqrt_term = sqrt(1.0 - xi2);
+
+        double term1 = sqrt_term * (2.0 + xi2);
+
+        double log_arg = xi / (1.0 + sqrt_term);
+        if (log_arg < eps) {
+            log_arg = eps;
+        }
+
+        double term_log = log(log_arg);
+        double term2 = xi2 * (4.0 - xi2) * term_log;
+
+        G[i] = pref * (term1 + term2 - 2.0);
     }
 
-    // Ensure G does not suddenly go to zero once z > 2R
-    if (have_last) {
-        for (size_t i = 0; i < n; i++) {
-            double xi = arr_z[i] / (2.0 * R);
-            if (!(xi >= 0.0 && xi < 1.0)) {
-                G[i] = last_G_val;
-            }
-        }
-        return 1;
-    }
-
-    return 0;
+    return 1;
 }
 
 /**
