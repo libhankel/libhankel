@@ -4,7 +4,7 @@ project(
   'libhankel', 
   ['c', 'cpp'],
   meson_version : '>=1.4.0',
-  version: '0.1.0',
+  version: '0.1.2',
   default_options: ['cpp_std=c++17', 'warning_level=2']
 )
 
