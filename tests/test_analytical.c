@@ -153,6 +153,17 @@ void test_spheres_rejects_negative_z(void) {
     TEST_ASSERT_EQUAL_DOUBLE(-1.0, compute_analytical_spheres(&params, z, out, 1));
 }
 
+void test_spheres_z_zero(void) {
+    double params[50] = {0};
+    params[0] = 10.0;
+    params[1] = 1.0;
+    double z[1] = {0.0};
+    double out[1];
+    int ret = compute_analytical_spheres(&params, z, out, 1);
+    TEST_ASSERT_EQUAL_INT(1, ret);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-10, 0.0, out[0]);
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_analytical_spheres);
@@ -161,5 +172,6 @@ int main(void) {
     RUN_TEST(test_gdab_rejects_H_below_minus_half);
     RUN_TEST(test_gdab_rejects_negative_z);
     RUN_TEST(test_spheres_rejects_negative_z);
+    RUN_TEST(test_spheres_z_zero);
     return UNITY_END();
 }
