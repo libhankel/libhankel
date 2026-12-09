@@ -218,8 +218,8 @@ int hankel_transform(int nu, form_factor_f f, double *x, size_t len_x, void *f_c
     } else if (strcmp(strategy_name, "QWE_Key") == 0) {
 
         warn_unused_params(strategy_params, strategy_name);
-        if (strategy_params.max_iters == 0) {
-            fprintf(stderr, "Error: max_iters must be provided and cannot be zero\n");
+        if (strategy_params.max_iters < 4) {
+            fprintf(stderr, "Error: max_iters must be provided and must be at least 4 for QWE_Key\n");
             return -16;
         }
         status = validate_eps_rel(strategy_params);
