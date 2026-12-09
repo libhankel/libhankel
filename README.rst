@@ -145,9 +145,6 @@ not yet available on PyPI.
       python -m pip install .
 
 
-Please note that this should install all dependencies required (pip dependencies 
-are installed automatically). However, in case of issues, the exact dependencies 
-are available in the file "requirements_dev.txt".
 
 The docs have multiple Python examples that you can try running at this point.
 
