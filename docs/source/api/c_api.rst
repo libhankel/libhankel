@@ -7,7 +7,8 @@ This page contains explanations of the main functions / structs
 a user might need, when using the library from C.
 
 Please refer to the :ref:`c-examples` for details on how to use the
-hankel transform with either a built-in form factor or a custom input function.
+hankel transform with either a built-in form factor, a custom input function 
+or a tabulated form factor.
 
 .. warning::
 
