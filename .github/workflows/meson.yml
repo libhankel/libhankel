@@ -42,13 +42,6 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
 
-      # ---- Linux -------------------------------------------------------
-      - name: Install dependencies (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build
-
       # ---- macOS -------------------------------------------------------
       # Cache the Homebrew download directory so bottles are not re-fetched
       # on every run; brew install still runs (to wire up symlinks etc.) but
