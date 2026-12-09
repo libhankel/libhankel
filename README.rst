@@ -43,7 +43,7 @@ packages:
 
    python3 -m venv .venv
    source .venv/bin/activate
-   python -m pip install meson==1.4.0
+   python -m pip install "meson>=1.4.0"
 
 
 Ninja is generally installed together with Meson. If it isn't, it can be installed with:
