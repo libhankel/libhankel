@@ -348,8 +348,11 @@ static PyObject *py_hankel_transform(PyObject *self, PyObject *args) {
         PyErr_SetString(PyExc_MemoryError, "Failed to allocate internal variables");
         goto cleanup;
     case -4:
-        PyErr_SetString(PyExc_RuntimeError, "Failed to converge");
-        goto cleanup;
+        if (PyErr_WarnEx(PyExc_RuntimeWarning,
+                         "QWE did not converge; a best estimate has been returned", 1) < 0) {
+            goto cleanup;
+        }
+        break;
     case -5:
         PyErr_SetString(PyExc_ZeroDivisionError, "Internal error: division by zero");
         goto cleanup;
@@ -467,7 +470,10 @@ static char hankel_t_doc[] =
     "See :ref:`strategy-selection` or :ref:`c-api` (strategy_params) for "
     "details.\n"
     ":type strategy_params:  dict[str, float | int]\n"
-    ":returns:               The hankel transform.\n"
+    ":returns:               The hankel transform. If the QWE strategy does not\n"
+    "                        converge within ``max_iters`` iterations, the best\n"
+    "                        estimate is returned and a :exc:`RuntimeWarning` is\n"
+    "                        issued.\n"
     ":rtype:                 numpy.ndarray of float64\n"
     "\n"
     ".. note::\n"
