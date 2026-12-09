@@ -26,14 +26,21 @@ in precision with respect to the examples below, but that is expected.
 
 .. _python-examples-builtin-f:
 
-Example with built-in form factor
---------------------------
+Examples with built-in form factors
+--------------------------------------
 
-The following is an example with a built-in form factor.
-Assuming you have LibHankel installed, you should be able to compile and run this example with: 
+The following examples use built-in form factors supplied by name.
+
+
+.. _python-examples-gdab:
+
+g_dab
+~~~~~
+
+Assuming you have LibHankel installed, you should be able to run this example with:
 
 .. code-block:: bash
-   
+
    cd libhankel
    python examples/python/example_usage_g_dab.py
 
@@ -45,18 +52,52 @@ Here is the content of the example:
    :lines: 1-1000
 
 
+.. _python-examples-spheres:
+
+Spheres
+~~~~~~~
+
+.. code-block:: bash
+
+   cd libhankel
+   python examples/python/example_usage_spheres.py
+
+
+Here is the content of the example:
+
+.. literalinclude:: ../../../examples/python/example_usage_spheres.py
+   :language: python
+   :lines: 1-1000
+
+
+.. _python-examples-broad-peak:
+
+Broad peak
+~~~~~~~~~~
+
+.. code-block:: bash
+
+   cd libhankel
+   python examples/python/example_usage_broad_peak.py
+
+
+Here is the content of the example:
+
+.. literalinclude:: ../../../examples/python/example_usage_broad_peak.py
+   :language: python
+   :lines: 1-1000
 
 
 .. _python-examples-custom-f:
 
 Example with custom form factor
-------------------------
+-------------------------------
 
 The following is an example with a custom form factor.
-Assuming you have LibHankel installed, you should be able to compile and run this example with: 
+Assuming you have LibHankel installed, you should be able to compile and run this example with:
 
 .. code-block:: bash
-   
+
    cd libhankel
    python examples/python/example_usage_custom_form_factor.py
 
@@ -90,7 +131,6 @@ Here is the content of the example:
 .. literalinclude:: ../../../examples/python/example_usage_tabulated_ff.py
    :language: python
    :lines: 1-1000
-
 
 
 .. _python-examples-fftlog:

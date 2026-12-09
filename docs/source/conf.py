@@ -13,7 +13,7 @@ import sys
 project = "libhankel"
 copyright = "2026, STFC"
 author = "Letizia Protopapa"
-release = "v0.1.0"
+release = "v0.1.2"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

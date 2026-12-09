@@ -39,7 +39,7 @@ Assuming you have LibHankel installed, you should be able to compile and run thi
     
     cd libhankel
     sudo ldconfig
-    gcc  examples/c/example_usage_g_dab.c -llibhankel -o example_usage_g_dab
+    gcc  examples/c/example_usage_g_dab.c -llibhankel -o example_usage_g_dab -lm
     ./example_usage_g_dab
 
 Here is the example itself:
