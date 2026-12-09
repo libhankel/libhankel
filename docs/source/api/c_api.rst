@@ -6,8 +6,13 @@ C API
 This page contains explanations of the main functions / structs
 a user might need, when using the library from C.
 
-Please refer to the :ref:`c-examples` for details on how to use the 
+Please refer to the :ref:`c-examples` for details on how to use the
 hankel transform with either a built-in form factor or a custom input function.
+
+.. warning::
+
+   libhankel has not been audited for concurrent use.  Do not call any
+   libhankel function from multiple threads simultaneously.
 
 .. _strategy_params_c_api:
 

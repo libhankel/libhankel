@@ -83,7 +83,12 @@ typedef double (*form_factor_f)(double x, void *ctx);
     "'DHT_Key_201', 'DHT_Anderson_801', 'Fixed_DE_Ogata', 'Adaptive_DE_Ooura', "                   \
     "'QWE_Chave', 'QWE_Key', 'FFTLog'"
 
-/** @brief Computes Hankel transform using the method specified by the user. */
+/**
+ * @brief Computes Hankel transform using the method specified by the user.
+ *
+ * @note Thread safety: libhankel has not been audited for concurrent use.
+ *       Do not call any libhankel function from multiple threads simultaneously.
+ */
 LIBHANKEL_API int hankel_transform(int nu, form_factor_f f, double *x, size_t len_x, void *f_ctx,
                                    double *output, const char *strategy_name,
                                    strategy_params strategy_params);
