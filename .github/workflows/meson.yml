@@ -16,7 +16,10 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          # Pinned to macos-13 (Intel) rather than macos-latest (arm64) because
+          # GitHub's hosted arm64 runners have chronic capacity problems that cause
+          # jobs to fail with "not acquired by Runner" errors unrelated to the code.
+          - macos-13
           - windows-latest
 
     runs-on: ${{ matrix.os }}
