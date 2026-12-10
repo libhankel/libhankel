@@ -106,7 +106,7 @@ static int dht_strategy_index(const char *strategy_name) {
  * @note strategy_name can be any of
  *       "DHT_Guptasarma", "DHT_Guptasarma_Fast", "DHT_Key_51", "DHT_Key_101",
  *       "DHT_Key_201", "DHT_Anderson_801", "Fixed_DE_Ogata", "Adaptive_DE_Ooura",
- *       "QWE_Chave", "QWE_Key", "FFTLog" (see @ref LIBHANKEL_ALL_STRATEGIES).
+ *       "QWE_Chave", "QWE_Key", "FFTLog".
  *
  * @note The digital filters are named after the filter they implement —
  *       the three authors are independent designs, and accuracy is not
@@ -218,8 +218,8 @@ int hankel_transform(int nu, form_factor_f f, double *x, size_t len_x, void *f_c
     } else if (strcmp(strategy_name, "QWE_Key") == 0) {
 
         warn_unused_params(strategy_params, strategy_name);
-        if (strategy_params.max_iters == 0) {
-            fprintf(stderr, "Error: max_iters must be provided and cannot be zero\n");
+        if (strategy_params.max_iters < 4) {
+            fprintf(stderr, "Error: max_iters must be provided and must be at least 4 for QWE_Key\n");
             return -16;
         }
         status = validate_eps_rel(strategy_params);

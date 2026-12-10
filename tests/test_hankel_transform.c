@@ -163,7 +163,9 @@ void test_hankel_transform_validates_required_params(void) {
         const char *expected_message;
     } cases[] = {
         {"QWE_Key",           {.eps_rel = 1e-9},        -16,
-         "Error: max_iters must be provided and cannot be zero\n"},
+         "Error: max_iters must be provided and must be at least 4 for QWE_Key\n"},
+        {"QWE_Key",           {.max_iters = 3, .eps_rel = 1e-9}, -16,
+         "Error: max_iters must be provided and must be at least 4 for QWE_Key\n"},
         {"QWE_Key",           {.max_iters = 250},        -9,
          "Error: eps_rel must be provided and cannot be zero\n"},
         {"QWE_Chave",         {.eps_rel = 1e-9},        -16,

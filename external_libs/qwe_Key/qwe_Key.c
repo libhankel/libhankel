@@ -299,6 +299,7 @@ double qwe_Key(int nu, form_factor_f f, double x, void *f_params, double *output
                 "QWE_Key algorithm did not converge "
                 "after maximum allowed intervals (%d)\n",
                 n_max_iters);
+        *output = res;
         return -4;
     };
 

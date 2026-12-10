@@ -276,16 +276,16 @@ def test_hankel_transform_raises_error_when_int_param_is_non_integer(
         ("gdab", INPUT_X_ARR),
     ],
 )
-def test_hankel_transform_raises_correct_error_when_not_converged(
+def test_hankel_transform_warns_and_returns_estimate_when_not_converged(
     form_factor,
     x_arr,
 ):
     nu = 0
     params_gdab = np.array([10.0, 0.5, 1e-4])
-    expected_error = "Failed to converge"
+    expected_warning = "QWE did not converge; a best estimate has been returned"
 
-    with pytest.raises(RuntimeError, match=expected_error):
-        libhankel.hankel_transform(
+    with pytest.warns(RuntimeWarning, match=expected_warning) as warning_info:
+        result = libhankel.hankel_transform(
             nu,
             form_factor,
             x_arr,
@@ -293,6 +293,10 @@ def test_hankel_transform_raises_correct_error_when_not_converged(
             "QWE_Chave",
             {"max_iters": 4, "eps_rel": 1e-9},
         )
+
+    assert len(warning_info) == 1
+    assert result is not None
+    assert len(result) == len(x_arr)
 
 
 @pytest.mark.parametrize(

@@ -248,6 +248,7 @@ double qwe_Chave(int nu, form_factor_f f, double r, void *f_params, double *outp
                 "after maximum allowed intervals (%d)\n",
                 n_max_iters);
         free(s);
+        *output = res;
         return -4;
     };
 

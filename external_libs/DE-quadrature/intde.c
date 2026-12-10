@@ -300,7 +300,7 @@ void sasfit_intde(double (*f)(double, void *), double a, double b, double *aw, d
         fb *= aw[j + 2];
         *i += fa + fb;
         *err += fabs(fa) + fabs(fb);
-    } while (aw[j] > epsh && j < k);
+    } while (j < k && aw[j] > epsh);
     errt = *err * aw[3];
     errh = *err * epsh;
     errd = 1 + 2 * errh;
@@ -454,7 +454,7 @@ void sasfit_intdei(double (*f)(double, void *), double a, double *aw, double *i,
         fp *= aw[j + 5];
         *i += fm + fp;
         *err += fabs(fm) + fabs(fp);
-    } while (aw[j] > epsh && j < k);
+    } while (j < k && aw[j] > epsh);
     errt = *err * aw[3];
     errh = *err * epsh;
     errd = 1 + 2 * errh;
@@ -651,7 +651,7 @@ void sasfit_intdeo(double (*f)(double, void *), double a, double omega, double *
                     *i += fm + fp;
                     *err += fabs(fm) + fabs(fp);
                     tk += 1;
-                } while (aw[j] > eps && j < k);
+                } while (j < k && aw[j] > eps);
                 errh = *err * aw[5];
                 *err *= eps;
                 jm = j - noff;
