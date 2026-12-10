@@ -106,7 +106,7 @@ static int dht_strategy_index(const char *strategy_name) {
  * @note strategy_name can be any of
  *       "DHT_Guptasarma", "DHT_Guptasarma_Fast", "DHT_Key_51", "DHT_Key_101",
  *       "DHT_Key_201", "DHT_Anderson_801", "Fixed_DE_Ogata", "Adaptive_DE_Ooura",
- *       "QWE_Chave", "QWE_Key", "FFTLog" (see @ref LIBHANKEL_ALL_STRATEGIES).
+ *       "QWE_Chave", "QWE_Key", "FFTLog".
  *
  * @note The digital filters are named after the filter they implement —
  *       the three authors are independent designs, and accuracy is not
