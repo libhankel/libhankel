@@ -36,7 +36,7 @@ tests = [
   'test_hankel_G0.c',
   'test_hankel_FFTLog.c',
 ]
-test_inc = include_directories('.')   
+test_inc = include_directories('.', '../src/utils')
 
 foreach t : tests
   exe = executable(
