@@ -5,7 +5,7 @@ Strategy Selection
 
 LibHankel provides several implementations of the Hankel transform. All of them are
 accessed through the same ``hankel_transform`` function by passing a ``strategy_name``
-string, so switching strategies is a one-word change with no other code to modify.
+string.
 
 **Not sure which to pick?** Start with ``FFTLog``. It requires no strategy parameters,
 runs in O(N log N) time across the whole output array, and is typically the most accurate
@@ -52,7 +52,7 @@ The *Index* column is the numbering used in SASfit, for cross-reference.
 .. note::
 
    The digital filters are named after the published filter they implement.
-   The three authors are **independent designs**, so accuracy is *not* monotonic in the
+   The three correspond to **independent designs**, so accuracy is *not* monotonic in the
    filter size: ``DHT_Key_101`` is not a refinement of ``DHT_Key_51``, and can be less
    accurate than the cheaper ``DHT_Guptasarma_Fast`` on the same integrand.
    Always compare candidates on your own form factor rather than assuming a larger

@@ -7,7 +7,7 @@ Status codes (for C users)
 When used in C, the ``hankel_transform`` function is designed to return a 0 status code when successful,
 and a negative number when not.
 The table below lists all possible error codes the user might encounter plus corresponding explanations.
-The codes are shared across the C API, so the last two are returned by
+The codes are shared across the C API; -13 and -14 are returned by
 ``tabulated_ff_create`` rather than by ``hankel_transform``.
 
 .. table:: Status codes.

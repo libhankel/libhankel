@@ -4,15 +4,15 @@ Tabulated form factors
 ======================
 
 When the form factor is a set of discrete points rather than a formula — measured
-data, or the output of another simulation — LibHankel can interpolate the table
+data, or the output of another simulation — LibHankel can interpolate the data
 and use it directly in ``hankel_transform``. Both the Python and C APIs support
 this; they share the same underlying concepts but differ in how the table is
 passed.
 
 Using a tabulated form factor involves two decisions: which **interpolation
 method** to use within the table, and which **tail rule** to apply beyond the
-last tabulated point. Interpolation is straightforward; the tail requires more
-care, and the rest of this page is largely about that.
+last tabulated point. See :ref:`tabulated-interp-method` and
+:ref:`tabulated-tail-rule` below.
 
 
 Python
@@ -56,32 +56,29 @@ the handle as ``f_ctx`` to ``hankel_transform``. See
 :ref:`c-examples-tabulated-f` for a complete worked example.
 
 
+.. _tabulated-interp-method:
+
 Choosing an interpolation method
 ---------------------------------
 
-Within the tabulated range, the library offers three interpolators to choose from
-when building the form factor with :c:func:`tabulated_ff_create`. Each makes
-different trade-offs:
+Within the tabulated range, the library offers three interpolators to choose from.
+Each makes different trade-offs:
 
 .. list-table:: Interpolation options.
    :header-rows: 1
 
    * - Method
-     - Implementation
      - Error
      - Best for
    * - Linear
-     - :c:func:`linear_interp_create`
      - O(h²)
      - Speed-critical code or small tables
    * - Cubic (PCHIP)
-     - :c:func:`cubic_interp_create`
      - O(h⁴)
      - Smooth curves or when kinks matter
    * - Log-linear
-     - :c:func:`loglinear_interp_create`
      - Constant relative
-     - Form factors across wide ranges (SAX/SANS)
+     - Form factors across wide ranges (SAXS/SANS)
 
 **Linear** is simple and fast. The interpolated values are guaranteed to stay
 within the bracket of the tabulated endpoints, and monotonicity is preserved:
@@ -102,13 +99,21 @@ low q, wasted at high q); log-linear gives the same relative error at every
 scale. **This is the recommended choice for SAXS and SANS form factors.**
 Log-linear requires all tabulated values to be strictly positive.
 
-See the :ref:`Interpolation section of the C API <interpolation_c_api>` for detailed documentation on each interpolator.
 
+
+.. _tabulated-tail-rule:
 
 Choosing the tail
 -------------------
 
-Beyond the last tabulated point, you select a tail rule via ``tabulated_tail_t``.
+Beyond the last point in your data, two parameters control the tail behaviour:
+
+- ``tail`` selects the extrapolation rule.
+- ``exponent`` sets the power-law decay rate :math:`p`, used only when
+  ``tail`` is ``'power_law'``.
+
+**Choosing** ``tail``
+
 The integrand is :math:`f(q)\,J_0(qr)\,q`, and for large argument
 
 .. math::
@@ -116,51 +121,56 @@ The integrand is :math:`f(q)\,J_0(qr)\,q`, and for large argument
     J_0(z) \sim \sqrt{\frac{2}{\pi z}} \cos\left(z - \frac{\pi}{4}\right),
 
 so a tail :math:`f(q) \sim q^{-p}` leaves an integrand behaving like
-:math:`q^{1/2 - p}`. This gives three convergence cases, of which the library
-offers the two that are well-behaved:
+:math:`q^{1/2 - p}`. The library offers the two well-behaved options:
 
 .. table:: High-q tail options.
 
     +------------------------------+---------+----------------------------------------------+
     | Tail                         | p       | Behaviour                                    |
     +==============================+=========+==============================================+
-    | Hold flat at f(x[n-1])       | 0       | **Does not converge.** Not offered: the      |
-    |                              |         | integrand oscillates with amplitude growing  |
-    |                              |         | like sqrt(q).                                |
-    +------------------------------+---------+----------------------------------------------+
-    | ``TABULATED_TAIL_ZERO``      | --      | Converges, but the discontinuity at the      |
+    | ``'zero'``                   | --      | Converges, but the discontinuity at the      |
     |                              |         | cutoff puts ringing into the result. Right   |
     |                              |         | only when the data really is zero past the   |
     |                              |         | table, e.g. a hard instrumental cutoff.      |
     +------------------------------+---------+----------------------------------------------+
-    | ``TABULATED_TAIL_POWER_LAW`` | > 3/2   | Converges, and continuous at the join.       |
+    | ``'power_law'``              | > 3/2   | Converges, and continuous at the join.       |
     |                              |         | Recommended.                                 |
     +------------------------------+---------+----------------------------------------------+
+    | Hold flat at f(x[n-1])       | 0       | **Does not converge.** Not offered: the      |
+    |                              |         | integrand oscillates with amplitude growing  |
+    |                              |         | like sqrt(q).                                |
+    +------------------------------+---------+----------------------------------------------+
 
-:c:func:`tabulated_ff_create` enforces this threshold: an exponent at or below
-3/2 is rejected with an error code (-14) rather than silently producing a wrong
-answer. Note that clamping to the endpoint value — the intuitive fallback —
+The strings in the table are the values to pass for the ``tail`` parameter in Python. C users pass the equivalent enum values
+``TABULATED_TAIL_ZERO`` and ``TABULATED_TAIL_POWER_LAW`` to
+:c:func:`tabulated_ff_create`.
+
+Note that clamping to the endpoint value — the intuitive fallback —
 corresponds to :math:`p = 0`, which is the one option that does not converge.
 
-Porod's law gives :math:`p = 4` for a sharp interface. If that assumption does
-not apply, pass ``0.0`` as the exponent and the library will fit it from the
-last few points of the table by least squares in log-log space.
+**Setting** ``exponent``
 
-.. note::
+Only relevant when ``tail = 'power_law'``. Porod's law gives :math:`p = 4`
+for a sharp interface. If you know the exponent, pass it explicitly:
 
-    A fit can only see the slope it was shown. The example's table stops at
-    :math:`q = 1` and fits :math:`p = 3.82`; the same curve extended to
-    :math:`q = 10` fits :math:`3.997`, against an analytic value of exactly 4.
-    An error code (-14) from a fitted exponent therefore usually means the table
-    stops before the asymptotic regime, not that the physics diverges — either
-    extend the table further into the tail, or pass the exponent you know applies.
+- **Python**: include ``'exponent': 4`` in the dict.
+- **C**: pass the value as the ``exponent`` argument to :c:func:`tabulated_ff_create`.
+
+If you do not know the exponent, the library will fit :math:`p` automatically
+from the last few tabulated points by least squares in log-log space:
+
+- **Python**: omit the ``exponent`` key from the dict.
+- **C**: pass ``0.0`` as the exponent to :c:func:`tabulated_ff_create`.
+
+The library enforces :math:`p > 3/2`: an exponent at or below this threshold
+is rejected with an error rather than silently producing a wrong answer.
 
 Below the table the value is held flat at the first tabulated point, the
 :math:`q \to 0` plateau. This is not configurable and does not need to be: the
 integrand's factor of :math:`q` suppresses that region regardless.
 
 
-Why ``tabulated_ff`` is needed
+Why the tail rule matters
 ------------------------------
 
 ``hankel_transform`` does not evaluate the form factor at the points you pass in
