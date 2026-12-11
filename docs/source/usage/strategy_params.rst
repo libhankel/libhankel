@@ -3,12 +3,10 @@
 Strategy Parameters
 ================================
 
-The ``hankel_transform`` function is designed to receive a both a ``strategy_name``, 
-which allows the user the select one of the strategies available, and ``strategy_params``, 
-which will contain the parameters required by the particular strategy being used. 
-The latter will be a dict when using the Python API and a struct when using the C API.
-
-The table below reports the parameters required by each strategy.
+The function ``hankel_transform`` takes both a ``strategy_name`` and a ``strategy_params`` argument.
+``strategy_params`` is a dict (Python) or struct (C) holding the parameters required by
+the chosen strategy. Strategies marked N/A in the table below require no parameters —
+pass an empty dict or struct.
 
 
 .. table:: Parameters needed by each strategy.
@@ -32,16 +30,8 @@ The table below reports the parameters required by each strategy.
 
 See :ref:`strategy-selection` for the full list of ``DHT_*`` filter names.
 
-The struct has three separate integer fields; set only the one that matches the strategy you
-are calling (leave the others at zero or unset):
-
-- ``Adaptive_DE_Ooura`` → ``bessel_zero_idx``: index of the Bessel zero used to split the
-  integral at the boundary between the finite and oscillatory parts. Capped internally at 10.
-  Corresponds to ``N_ogata`` in SASfit.
-- ``Fixed_DE_Ogata`` → ``n_nodes``: number of quadrature nodes. More nodes give higher
-  accuracy at greater cost. Corresponds to ``N_ogata`` in SASfit.
-- ``QWE_Key`` / ``QWE_Chave`` → ``max_iters``: maximum number of QWE extrapolation iterations
-  before the loop stops.
+The dict/struct has three separate fields; set only the one that matches the strategy you
+are calling (leave the others unset).
 
 Here is an explanation of each parameter:
 
