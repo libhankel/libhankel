@@ -1,4 +1,4 @@
-inc_root = include_directories('..', '../include', '../external_libs')
+inc_root = include_directories('..', '../include', '../external_libs', 'utils')
 
 # ---- Dependencies ----
 
