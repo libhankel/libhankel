@@ -3,12 +3,7 @@
 C API
 ===========
 
-This page contains explanations of the main functions / structs
-a user might need, when using the library from C.
-
-Please refer to the :ref:`c-examples` for details on how to use the
-hankel transform with either a built-in form factor, a custom input function 
-or a tabulated form factor.
+Reference for the C API. See :ref:`c-examples` for worked examples.
 
 .. warning::
 
@@ -18,7 +13,7 @@ or a tabulated form factor.
 .. _strategy_params_c_api:
 
 Strategy parameters
-------------------
+-------------------
 .. doxygenstruct:: strategy_params
    :members:
 

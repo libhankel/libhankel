@@ -103,3 +103,5 @@ accurate option as well, since adaptive quadrature accumulates numerical error p
 point whereas ``FFTLog`` processes the whole array in a single coherent pass. It is less
 suited to strongly oscillatory or discontinuous form factors, and accuracy degrades at
 the edges of the x array where the log-spaced grid is sparse.
+
+For the full list of parameters accepted by each strategy, see :ref:`strategy-parameters`.

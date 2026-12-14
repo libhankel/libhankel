@@ -141,9 +141,9 @@ so a tail :math:`f(q) \sim q^{-p}` leaves an integrand behaving like
     |                              |         | like sqrt(q).                                |
     +------------------------------+---------+----------------------------------------------+
 
-The strings in the table are the values to pass for the ``tail`` parameter in Python. C users pass the equivalent enum values
-``TABULATED_TAIL_ZERO`` and ``TABULATED_TAIL_POWER_LAW`` to
-:c:func:`tabulated_ff_create`.
+The strings in the table are the values to pass for the ``tail`` parameter in Python.
+C users pass the equivalent enum values ``TABULATED_TAIL_ZERO`` and
+``TABULATED_TAIL_POWER_LAW`` to :c:func:`tabulated_ff_create`.
 
 Note that clamping to the endpoint value — the intuitive fallback —
 corresponds to :math:`p = 0`, which is the one option that does not converge.
