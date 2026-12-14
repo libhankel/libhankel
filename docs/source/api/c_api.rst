@@ -17,7 +17,7 @@ or a tabulated form factor.
 
 .. _strategy_params_c_api:
 
-Strategy params
+Strategy parameters
 ------------------
 .. doxygenstruct:: strategy_params
    :members:
@@ -41,7 +41,7 @@ G(0) function
 
 .. _form_factors_c_api:
 
-For form factors
+Form factors
 ----------------------
 .. doxygentypedef:: form_factor_f
 .. doxygenstruct:: form_factor_ctx
