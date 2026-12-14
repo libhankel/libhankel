@@ -11,10 +11,9 @@ As mentioned in other parts of the docs, LibHankel requires:
 - Ninja
 - A C compiler and a C++ compiler (e.g. gcc/g++ on Linux, Apple clang on macOS, MinGW-w64 GCC on Windows)
 
-Due to the required Meson version being no less than 1.4.0, it will be necessary
-to install Meson through ``pip`` (installing through ``apt update`` most likely won't work).
-It is recommended to use a Python virtual environment to avoid modifying system Python
-packages:
+**Note:** Meson must be installed via ``pip`` — the version in most distro package managers
+is too old to meet the >= 1.4.0 requirement. A virtual environment is recommended to avoid
+modifying system Python packages:
 
 .. code-block:: bash
 

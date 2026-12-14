@@ -19,7 +19,7 @@ The codes are shared across the C API; -13 and -14 are returned by
     +--------------------+-------------------------------------------------------------------------+
     | -1                 | Wrong nu (order of bessel function)                                     |                                              
     +--------------------+-------------------------------------------------------------------------+
-    | -2                 | Wrong number for DHT strategy, must be int between 6 and 11             |
+    | -2                 | Internal error — not reachable through the public API                   |
     +--------------------+-------------------------------------------------------------------------+
     | -3                 | Failed to allocate variables                                            |
     +--------------------+-------------------------------------------------------------------------+
