@@ -49,7 +49,6 @@ Form factors
 .. doxygenfunction:: form_factor_g_dab
 .. doxygenfunction:: form_factor_sphere
 .. doxygenfunction:: form_factor_broad_peak
-.. doxygenfunction:: get_form_factor_by_name
 
 
 .. _tabulated_ff_c_api:
