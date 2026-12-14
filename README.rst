@@ -31,7 +31,7 @@ LibHankel is built and tested on Linux, macOS, and Windows.
 - A C compiler and a C++ compiler (e.g. gcc/g++ on Linux, Apple clang on macOS, MinGW-w64 GCC on Windows)
 
 **Note:** Meson must be installed via ``pip`` — the version in most distro package managers is too
-old to meet the >= 1.4.0 requirement (so installing through, e.g., ``apt update`` will not work).
+old to meet the >= 1.4.0 requirement (so installing it via, e.g., ``apt`` will not work).
 
 **Note:** On Windows, `MinGW-w64 <https://www.mingw-w64.org/>`_ (GCC) is the tested and supported
 compiler. The easiest way to install it is via `MSYS2 <https://www.msys2.org/>`_. Make sure the
