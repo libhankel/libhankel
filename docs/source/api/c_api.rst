@@ -56,11 +56,12 @@ Form factors
 Tabulated form factors
 ----------------------------
 
-A form factor defined by a table of points rather than by a formula, ready to
-hand to :ref:`hankel_transform <hankel_transform_c_api>`. This is the
-interpolation above plus the rules for what happens outside the table, which
-is the part that has to be right: the strategies sample over tens of decades
-in :math:`q`, so every call goes outside the tabulated range.
+These are form factors defined by data / a table of points rather than by a formula, 
+ready to hand to :ref:`hankel_transform <hankel_transform_c_api>`. 
+A tabulated form factor combines an interpolator of your choice with the rules 
+for what happens outside the data range,
+which needs to be accurate: the strategies sample over tens of
+decades in :math:`q`, so every call goes outside the tabulated range.
 
 :c:func:`tabulated_ff_eval` has the signature of a :c:type:`form_factor_f`,
 and a handle is its own context, so it is passed straight through as the
@@ -77,9 +78,13 @@ and a handle is its own context, so it is passed straight through as the
 
     tabulated_ff_destroy(ff);
 
-Passing ``0.0`` as the exponent fits it from the table. See
+As can be seen from the example, :c:func:`tabulated_ff_create` must be called first to build the handle;
+:c:func:`tabulated_ff_eval` and :c:func:`tabulated_ff_destroy` both take that handle as their argument.
+
+Passing ``0.0`` to :c:func:`tabulated_ff_create` as the exponent argument, as done in the example above, 
+instructs the library to estimate the exponent from the data. See
 :ref:`tabulated-form-factors` for how to choose the interpolator and tail, and
-:ref:`c-examples-tabulated-f` for a complete program.
+:ref:`c-examples-tabulated-f` for a complete example.
 
 .. doxygenenum:: tabulated_interp_type_t
 .. doxygenenum:: tabulated_tail_t
