@@ -30,21 +30,10 @@ pass an empty dict or struct.
 
 See :ref:`strategy-selection` for the full list of ``DHT_*`` filter names.
 
-The dict/struct has three separate fields; set only the one that matches the strategy you
-are calling (leave the others unset).
-
-Here is an explanation of each parameter:
+The struct has five fields, listed below; set only those required by your chosen strategy
+and leave the rest at their zero-initialised default.
 
 .. doxygenstruct:: strategy_params
    :project: libhankel
    :members:
 
-
-For the ``DHT_*`` filters and ``FFTLog``, you may supply an empty struct in C (or an empty dict
-in Python) for ``strategy_params`` — they require no parameters at all.
-
-``Fixed_DE_Ogata`` does require ``n_nodes`` and ``f_max``, but does not use ``eps_rel``.
-
-Setting ``eps_rel`` for any of these three strategy families (``DHT_*``, ``Fixed_DE_Ogata``,
-``FFTLog``) will produce a warning on ``stderr``, since ``eps_rel`` is only meaningful for the
-adaptive strategies (``Adaptive_DE_Ooura``, ``QWE_Key``, ``QWE_Chave``).
