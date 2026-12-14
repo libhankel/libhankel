@@ -8,7 +8,7 @@ The following examples cover common ways to use the hankel_transform function th
 - :ref:`c-examples-builtin-f`
 - :ref:`c-examples-custom-f`
 - :ref:`c-examples-tabulated-f`
-- :ref:`c-examples-fftlog` — recommended if you're unsure which strategy to use
+- :ref:`c-examples-fftlog` — recommended if you are unsure which strategy to use
 - :ref:`c-examples-G0` — computing G(0) via :c:func:`hankel_G0`
 
 If you are unsure which strategy to start with, **FFTLog** is a good default: it requires

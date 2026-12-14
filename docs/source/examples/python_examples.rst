@@ -6,10 +6,10 @@ Python examples
 
 The following examples cover common ways to use the hankel_transform function through the :ref:`python-api`:
 
-- :ref:`python-examples-builtin-f` — built-in form factor
-- :ref:`python-examples-custom-f` — custom form factor
-- :ref:`python-examples-tabulated-ff` — tabulated form factor
-- :ref:`python-examples-fftlog` — FFTLog strategy
+- :ref:`python-examples-builtin-f`
+- :ref:`python-examples-custom-f`
+- :ref:`python-examples-tabulated-ff`
+- :ref:`python-examples-fftlog` — recommended if you are unsure which strategy to use
 - :ref:`python-examples-G0` — computing G(0) via hankel_G0
 
 If you are unsure which strategy to start with, **FFTLog** is a good default: it requires
