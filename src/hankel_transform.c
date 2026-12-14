@@ -102,15 +102,16 @@ static int dht_strategy_index(const char *strategy_name) {
 
 /**
  * @brief Computes Hankel transform using the method specified by the user.
+ *        @p strategy_name can be any of
+ *        `"DHT_Guptasarma"`, `"DHT_Guptasarma_Fast"`, `"DHT_Key_51"`, `"DHT_Key_101"`,
+ *        `"DHT_Key_201"`, `"DHT_Anderson_801"`, `"Fixed_DE_Ogata"`, `"Adaptive_DE_Ooura"`,
+ *        `"QWE_Chave"`, `"QWE_Key"`, `"FFTLog"`.
+ *        The digital filters are named after the filter they implement —
+ *        the three authors are independent designs, and accuracy is not
+ *        monotonic in the tap count.
  *
- * @note strategy_name can be any of
- *       "DHT_Guptasarma", "DHT_Guptasarma_Fast", "DHT_Key_51", "DHT_Key_101",
- *       "DHT_Key_201", "DHT_Anderson_801", "Fixed_DE_Ogata", "Adaptive_DE_Ooura",
- *       "QWE_Chave", "QWE_Key", "FFTLog".
- *
- * @note The digital filters are named after the filter they implement —
- *       the three authors are independent designs, and accuracy is not
- *       monotonic in the tap count.
+ * @warning Thread safety: libhankel has not been audited for concurrent use.
+ *          Do not call any libhankel function from multiple threads simultaneously.
  *
  * @note To evaluate the transform at r = 0, use @ref hankel_G0 instead.
  *       Passing x = 0 to this function is not supported and will return an error.

@@ -108,17 +108,17 @@ typedef struct tabulated_ff tabulated_ff_t;
  *                  in log-log space. Ignored for @ref TABULATED_TAIL_ZERO.
  * @param out       receives the new handle on success, NULL on every failure
  *
- * @return 0 on success, or
- *         -3  if allocation failed,
- *         -13 if @p q, @p f or @p out is NULL, @p n is below 4, @p q is not
- *             strictly increasing and positive, @p q or @p f contains a value
- *             that is not finite, @p interp_type is invalid, or @p tail is not
- *             one of @ref tabulated_tail_t, or
- *         -14 if the power-law tail is unusable: the exponent is at or below
- *             3/2, supplied or fitted, so the transform would not converge, or
- *             too few of the points it would have been fitted from are
- *             positive, or if @ref TABULATED_INTERP_LOGLINEAR is chosen but
- *             not all tabulated values are strictly positive.
+ * @retval  0   success
+ * @retval -3   allocation failed
+ * @retval -13  bad input: @p q, @p f, or @p out is NULL; @p n is below 4;
+ *              @p q is not strictly increasing and positive; @p q or @p f
+ *              contains a non-finite value; @p interp_type or @p tail is not
+ *              a valid enumerator
+ * @retval -14  unusable power-law tail: the exponent (supplied or fitted) is
+ *              at or below 3/2 so the transform would not converge; too few
+ *              of the fitted points are positive; or
+ *              @ref TABULATED_INTERP_LOGLINEAR was chosen but not all
+ *              tabulated values are strictly positive
  *
  * @warning A -14 from a fitted exponent usually means the table stops before
  *          the asymptotic regime, not that the physics diverges. The fit can
@@ -138,8 +138,8 @@ LIBHANKEL_API int tabulated_ff_create(const double *q, const double *f, size_t n
  * goes straight to @ref hankel_transform as its @c f_ctx argument, with no
  * adapter to write.
  *
- * Unlike @ref cubic_interp_eval this is total: every @p q gets a finite
- * number, from the spline inside the table and the tail rules outside it. Both
+ * Total: every @p q gets a finite number, from the spline inside the table
+ * and the tail rules outside it. Both
  * tabulated endpoints are returned exactly, whichever tail is in force, since
  * the last point is data - a truncated tail begins above it, not at it.
  *
