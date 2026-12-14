@@ -24,27 +24,27 @@ Installation for C users
 
 LibHankel is built and tested on Linux, macOS, and Windows.
 
-LibHankel requires:
+**Requirements:**
 
 - Meson >= 1.4.0
-- Ninja build tool (package name is often `ninja-build` on Debian/Ubuntu distributions)
+- Ninja build tool (package name ``ninja-build`` on Debian/Ubuntu)
 - A C compiler and a C++ compiler (e.g. gcc/g++ on Linux, Apple clang on macOS, MinGW-w64 GCC on Windows)
 
-**Note:** On Windows, `MinGW-w64 <https://www.mingw-w64.org/>`_ (GCC) is the tested and supported compiler.
-The easiest way to install it is via `MSYS2 <https://www.msys2.org/>`_.  Make sure the MinGW ``bin``
-directory is on your ``PATH`` before running Meson, or Meson will not find the compiler.
+**Note:** Meson must be installed via ``pip`` — the version in most distro package managers is too
+old to meet the >= 1.4.0 requirement (so installing through, e.g., ``apt update`` will not work).
 
-Due to the required Meson version being no less than 1.4.0, it will be necessary
-to install Meson through ``pip`` (installing through ``apt update`` most likely won't work).
-It is recommended to use a Python virtual environment to avoid modifying system Python
+**Note:** On Windows, `MinGW-w64 <https://www.mingw-w64.org/>`_ (GCC) is the tested and supported
+compiler. The easiest way to install it is via `MSYS2 <https://www.msys2.org/>`_. Make sure the
+MinGW ``bin`` directory is on your ``PATH`` before running Meson, or Meson will not find the compiler.
+
+A virtual environment is recommended to avoid modifying system Python
 packages:
 
 .. code-block:: bash
 
    python3 -m venv .venv
-   source .venv/bin/activate
+   source .venv/bin/activate        # On Windows: .venv\Scripts\activate
    python -m pip install "meson>=1.4.0"
-
 
 Ninja is generally installed together with Meson. If it isn't, it can be installed with:
 
@@ -55,7 +55,7 @@ Ninja is generally installed together with Meson. If it isn't, it can be install
    pip install ninja                # Windows
 
 
-To build and install LibHankel, use:
+To build and install LibHankel:
 
 .. code-block:: bash
 
@@ -66,9 +66,9 @@ To build and install LibHankel, use:
    meson install -C build
 
 **Note:** On Windows, ``meson install`` places ``liblibhankel.dll`` in the ``bin`` subdirectory of the
-install prefix (``C:\Program Files\libhankel\bin`` by default).  For executables to find the
-DLL at runtime, that directory must be on your ``PATH``.  Alternatively, pass a prefix inside
-your project when setting up the build::
+install prefix (``C:\Program Files\libhankel\bin`` by default). For executables to find the DLL at
+runtime, that directory must be on your ``PATH``. Alternatively, pass a custom prefix when setting
+up the build::
 
    meson setup build --prefix C:\path\to\myproject
    meson install -C build
@@ -84,69 +84,42 @@ Installation for Python users
 
 .. python-installation-start
 
-The easiest way to install LibHankel is by using the Python package manager, `pip <https://pip.pypa.io/en/stable/>`__.
-Alternatively, it can be installed from source through git clone.
+The easiest way to install LibHankel is via ``pip``. It can also be installed from source.
 
 
 Installing via ``pip``
 ----------------------
 
-It is recommended to first create a virtual environment in which to install LibHankel, e.g.,
-through the command line:
+Create a virtual environment and install LibHankel:
 
 .. code-block:: bash
 
-   python3 -m venv venv
-   . venv/bin/activate
-
-
-LibHankel can then be installed by entering:
-
-.. code-block:: bash
-
+   python3 -m venv .venv
+   . .venv/bin/activate        # On Windows: .venv\Scripts\activate
    python -m pip install libhankel
 
 
 Installing from source
 ----------------------
 
-You may instead wish to install from source, e.g., to get unreleased changes
-not yet available on PyPI.
+Install from source to get unreleased changes not yet available on PyPI.
 
-1. Download this repository or clone it using:
+.. code-block:: bash
 
-   .. code-block:: bash
+   git clone https://github.com/libhankel/libhankel.git
+   cd libhankel
+   python3 -m venv .venv
+   . .venv/bin/activate        # On Windows: .venv\Scripts\activate
+   python -m pip install .
 
-      git clone https://github.com/libhankel/libhankel.git
+If creating the virtual environment fails, you may need to install the ``venv`` module first
+(adjust the version number to match your Python installation):
 
+.. code-block:: bash
 
-2. Go into the ``libhankel`` directory.
+   apt install python3-venv
 
-
-3. It is recommended to create a virtual environment by typing for example:
-
-   .. code-block:: bash
-      
-      python3 -m venv .venv
-      . .venv/bin/activate
-
-   If the above fails, you might need to run the following (adjusted to match your Python version):
-
-   .. code-block:: bash
-
-      apt install python3.10-venv
-
-4. At this point, we are ready to install LibHankel.
-   Please ensure the virtual environment has been activated through step 3 above, 
-   and then type:
-
-   .. code-block:: bash
-
-      python -m pip install .
-
-
-
-The docs have multiple Python examples that you can try running at this point.
+LibHankel is now installed — see the docs for Python examples to get started.
 
 .. python-installation-end
 
