@@ -1,13 +1,8 @@
 .. _hankel-intro:
 
 
-#######################################################
-Intro to LibHankel
-#######################################################
-
-
 The Hankel Transform
----------------------------
+====================
 
 The Hankel transform of order :math:`\nu`, also known as the Fourier–Bessel transform, is defined as
 
@@ -17,6 +12,10 @@ The Hankel transform of order :math:`\nu`, also known as the Fourier–Bessel tr
 
 where :math:`f(q)` is the form factor, :math:`J_\nu` is the Bessel function of the first kind of order
 :math:`\nu`, and :math:`x` is the transform variable. LibHankel supports :math:`\nu = 0` and :math:`\nu = 1`.
+
+
+Small-Angle Scattering
+----------------------
 
 Small-angle scattering (SAS) is an experimental technique using X-rays (SAXS) or neutrons (SANS)
 to study the structure of materials on the nanoscale (roughly 1–1000 nm). It measures how radiation
@@ -34,6 +33,7 @@ real-space structure are related by a transform of this form. It appears specifi
 
 Why LibHankel
 -------------
+
 `SASfit <https://github.com/SASfit/SASfit>`_ is a widely used tool for the analysis of SAS data.
 LibHankel re-implements a selection of the Hankel transform algorithms available in SASfit,
 with two goals: making them directly callable from C and Python without depending on the full
